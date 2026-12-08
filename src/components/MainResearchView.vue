@@ -324,7 +324,7 @@
                 <p>
                   I also believe it's using "qualitative AND quantitative" methods equally to have your "eyes on the
                   sidewalk" and "your ears to the ground". That's why you can click-hold on any Account, Asset,
-                  Application, Group and Transaction inside Ballet to open its information on AlgoExplorer in a new
+                  Application, Group and Transaction inside Ballet to open its information on Allo in a new
                   window.
                 </p>
 
@@ -404,9 +404,9 @@
               </v-list-item>
               <v-list-item>
                 <v-list-item-content>
-                  <v-list-item-title>View details on AlgoExplorer</v-list-item-title>
+                  <v-list-item-title>View details on Allo</v-list-item-title>
                   <v-list-item-subtitle>
-                    View details on AlgoExplorer on any Account, Asset, Application, any Group and any Transaction by
+                    View details on Allo for any Account, Asset, Application, Group and Transaction by
                     click-holding.
                   </v-list-item-subtitle>
                 </v-list-item-content>

@@ -57,7 +57,7 @@ _And only then will you be there_, on June 16th 1952, at Hugo Gallery, on East 5
 ### Yes, AND...
 I believe, all benefits stated above re-inforce each other: What's good for you personally is also good for the ecosystem. And vice-versa.
 
-I also believe it's using _"qualitative AND quantitative"_ methods equally to have your "eyes on the sidewalk" and "your ears to the ground". That's why you can click-hold on any Account, Asset, Application, Group and Transaction inside Ballet to open its information on AlgoExplorer in a new window.
+I also believe it's using _"qualitative AND quantitative"_ methods equally to have your "eyes on the sidewalk" and "your ears to the ground". That's why you can click-hold on any Account, Asset, Application, Group and Transaction inside Ballet to open its information on [Allo](https://allo.info) in a new window.
 
 ## Transactions and Relationships
 To get a better sense of what a wallet has been up to (and with whom and how often), you can easily switch between looking at their  network of transactions and their graph of relationships. 
@@ -67,7 +67,7 @@ While you're looking at a wallet's relationships for example, you can quickly ro
 
 ## Dig Deeper
 - To navigate, you can **double-click** on wallet nodes to dig deeper. 
-- You can also **click-hold** any node to open their information on algoexplorer.io.
+- You can also **click-hold** any node to open its information on [Allo](https://allo.info).
 
 ## It's fun!
 Again, if anything, it's a lot of fun to explore and discover better questions to ask.
