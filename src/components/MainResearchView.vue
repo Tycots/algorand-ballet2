@@ -9,7 +9,6 @@
     <v-alert v-if="searchError" type="error" dense outlined role="alert">
       {{ searchError }}
     </v-alert>
-    <Landingpage @popupDialog="popupDialog($event)" v-if="elements.length == 0 && searching != true"></Landingpage>
     <SearchForm :parentAccountID="accountID"
                 @searchReady="startSearch($event)"
                 @showInformationOverlay="popupDialog($event)"
@@ -469,7 +468,6 @@ import { CytoscapeConfig } from "@/models/CytoscapeConfig";
 import { EndpointDomains } from "@/models/EndpointDomains";
 import { QualitativeResearchApproach } from "@/models/QualitativeResearchApproach";
 import SearchForm from "@/components/SearchForm";
-import Landingpage from "@/components/Landingpage"
 import { CacheManager } from "@/models/CacheManager";
 import cola from "cytoscape-cola";
 
@@ -763,8 +761,7 @@ export default {
     }
   },
   components: {
-    SearchForm,
-    Landingpage
+    SearchForm
   }
 };
 </script>

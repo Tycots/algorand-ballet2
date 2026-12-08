@@ -1,27 +1,17 @@
 <template>
   <v-form id="searchForm">
-    <v-row  v-if="accountIDHistory.length >= 1">
-      <v-col cols="1" class="pt-8">
-        <div class="align-right"
-             v-if="accountIDHistory.length < 1"
-        >
-          Start
-          <v-icon>
-            mdi-chevron-right
-          </v-icon>
-
-        </div>
+    <v-row>
+      <v-col v-if="accountIDHistory.length > 1" cols="1" class="pt-8">
         <v-btn
-        small
-        @click="goBack"
-        v-if="accountIDHistory.length > 1"
+          small
+          @click="goBack"
         >
           <v-icon>
             mdi-chevron-left
           </v-icon>
         </v-btn>
       </v-col>
-      <v-col cols="7">
+      <v-col :cols="accountIDHistory.length > 1 ? 7 : 8">
         <v-text-field
           v-model="accountID"
           :rules="accountIDRules"
@@ -81,12 +71,6 @@ export default {
     selectedNetwork: EndpointDomains.defaultNetwork,
     buttonText: "Search",
     accountIDHistory: [],
-    exampleDeepLinks: [ {
-                          walletID: "YHFIMNQB2HSDWPH3LKMGZK7TTSVWPS44RBLKFBO5JAUD52EXPGTQGICWZY",
-                          url: "/algorand-ballet/?deeplink=true&network=main&accountid=YHFIMNQB2HSDWPH3LKMGZK7TTSVWPS44RBLKFBO5JAUD52EXPGTQGICWZY&focus=graph&layout=concentric"
-                        }
-                        ],
-    currentDeepLink: {}
   }),
   methods: {
     searchReady() {
@@ -100,16 +84,6 @@ export default {
     },
     notify() {
       this.$emit('searchReady', {accountID: this.accountID, network: this.selectedNetwork});
-    },
-    calculateColumnsForSearchButton() {
-      if(accountIDHistory.length > 1) {
-        return 2
-      } else {
-        return 3
-      }
-    },
-    getRandomDeepLink() {
-      return this.exampleDeepLinks[Math.floor(Math.random() * this.exampleDeepLinks.length)];
     },
     notifyToShowInformationOverlay() {
       this.$emit('showInformationOverlay', {});
@@ -142,7 +116,6 @@ export default {
       this.searchReady();
     }
 
-    this.currentDeepLink = this.getRandomDeepLink();
   }
 };
 </script>
@@ -151,9 +124,5 @@ export default {
 
 .top-z {
   z-index: 101;
-}
-
-.align-right {
-  text-align: right;
 }
 </style>

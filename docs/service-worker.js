@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-  "/algorand-ballet2/precache-manifest.b80479963ead8ece0e7b43183363566d.js"
+  "/algorand-ballet2/precache-manifest.61d575623b339311ba3a304ce8016ded.js"
 );
 
 workbox.core.setCacheNameDetails({prefix: "algorand-ballet"});
