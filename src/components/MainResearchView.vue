@@ -569,7 +569,7 @@ export default {
           if (type === "account-node") {
             url = url + "/account/" + node.data().id;
           } else if (type === "application-node") {
-            url = url + "/app/" + node.data().id;
+            url = url + "/application/" + node.data().id;
           } else if (type === "asset-node") {
             url = url + "/asset/" + node.data().id;
           } else if (
@@ -577,9 +577,9 @@ export default {
             type === "asset-transfer-transaction-node" ||
             type === "application-transaction-node"
           ) {
-            url = url + "/txn/" + node.data().id;
+            url = url + "/tx/" + node.data().id;
           } else if (type === "group-node") {
-            url = url + "/group/" + encodeURIComponent(node.data().id);
+            url = url + "/tx/group/" + encodeURIComponent(node.data().id);
           } else {
             console.log("Unsure how to handle this node");
           }
