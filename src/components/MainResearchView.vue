@@ -695,7 +695,9 @@ export default {
         }
       }
 
-      this.$router.replace({ "query": null });
+      if (Object.keys(this.$route.query).length > 0) {
+        this.$router.replace({ "query": null });
+      }
     },
     startSearch(event) {
       this.accountID = event.accountID;
