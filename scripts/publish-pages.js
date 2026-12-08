@@ -22,8 +22,8 @@ function copyBuildFiles(sourceDirectory, destinationDirectory) {
   }
 }
 
-function removeStaleGeneratedFiles(directory, currentFiles, pattern) {
-  const destinationDirectory = path.join(repositoryRoot, directory);
+function removeStaleGeneratedFiles(destinationRoot, directory, currentFiles, pattern) {
+  const destinationDirectory = path.join(destinationRoot, directory);
   if (!fs.existsSync(destinationDirectory)) {
     return;
   }
@@ -35,23 +35,30 @@ function removeStaleGeneratedFiles(directory, currentFiles, pattern) {
   }
 }
 
-for (const directory of ["css", "js"]) {
-  const buildSubdirectory = path.join(buildDirectory, directory);
-  const currentFiles = new Set(fs.readdirSync(buildSubdirectory));
-  removeStaleGeneratedFiles(
-    directory,
-    currentFiles,
-    /^(app|about|chunk-vendors)\.[a-f0-9]+\.(js|css)(\.map)?$/
+function publishBuild(destinationRoot) {
+  for (const directory of ["css", "js"]) {
+    const buildSubdirectory = path.join(buildDirectory, directory);
+    const currentFiles = new Set(fs.readdirSync(buildSubdirectory));
+    removeStaleGeneratedFiles(
+      destinationRoot,
+      directory,
+      currentFiles,
+      /^(app|about|chunk-vendors)\.[a-f0-9]+\.(js|css)(\.map)?$/
+    );
+  }
+
+  const currentPrecacheManifests = new Set(
+    fs.readdirSync(buildDirectory).filter((filename) => /^precache-manifest\.[a-f0-9]+\.js$/.test(filename))
   );
+  removeStaleGeneratedFiles(
+    destinationRoot,
+    "",
+    currentPrecacheManifests,
+    /^precache-manifest\.[a-f0-9]+\.js$/
+  );
+
+  copyBuildFiles(buildDirectory, destinationRoot);
 }
 
-const currentPrecacheManifests = new Set(
-  fs.readdirSync(buildDirectory).filter((filename) => /^precache-manifest\.[a-f0-9]+\.js$/.test(filename))
-);
-removeStaleGeneratedFiles(
-  "",
-  currentPrecacheManifests,
-  /^precache-manifest\.[a-f0-9]+\.js$/
-);
-
-copyBuildFiles(buildDirectory, repositoryRoot);
+publishBuild(repositoryRoot);
+publishBuild(path.join(repositoryRoot, "docs"));
