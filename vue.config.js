@@ -1,6 +1,6 @@
 module.exports = {
   publicPath: process.env.NODE_ENV === 'production'
-    ? '/algorand-ballet/'
+    ? '/algorand-ballet2/'
     : '/',
   outputDir: 'docs',
   transpileDependencies: [
