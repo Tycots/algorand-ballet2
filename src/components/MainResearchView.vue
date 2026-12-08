@@ -543,7 +543,7 @@ export default {
         }.bind(this)
       );
 
-      // handle double click node info on algoexplorer
+      // Handle double click node info.
       this.cy.on(
         "tap",
         "node",
@@ -562,14 +562,14 @@ export default {
         "node",
         function(event, orignalEvent) {
           let node = event.target;
-          let url = "https://" + this.selectedNetwork.algoExplorerDomain;
+          let url = "https://allo.info";
 
           const type = node.data().type;
           // Account Node
           if (type === "account-node") {
-            url = url + "/address/" + node.data().id;
+            url = url + "/account/" + node.data().id;
           } else if (type === "application-node") {
-            url = url + "/application/" + node.data().id;
+            url = url + "/app/" + node.data().id;
           } else if (type === "asset-node") {
             url = url + "/asset/" + node.data().id;
           } else if (
@@ -577,9 +577,9 @@ export default {
             type === "asset-transfer-transaction-node" ||
             type === "application-transaction-node"
           ) {
-            url = url + "/tx/" + node.data().id;
+            url = url + "/txn/" + node.data().id;
           } else if (type === "group-node") {
-            url = url + "/tx/group/" + encodeURI(node.data().id);
+            url = url + "/group/" + encodeURIComponent(node.data().id);
           } else {
             console.log("Unsure how to handle this node");
           }
