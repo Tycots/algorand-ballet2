@@ -3,6 +3,21 @@
 import { register } from 'register-service-worker'
 
 if (process.env.NODE_ENV === 'production' && !process.env.IS_ELECTRON) {
+  let hasController = Boolean(navigator.serviceWorker.controller)
+  let refreshing = false
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hasController) {
+      hasController = true
+      return
+    }
+
+    if (!refreshing) {
+      refreshing = true
+      window.location.reload()
+    }
+  })
+
   register(`${process.env.BASE_URL}service-worker.js`, {
     ready () {
       console.log(

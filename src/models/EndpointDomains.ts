@@ -3,19 +3,16 @@ export class EndpointDomains {
     {
       name: "MainNet",
       domain: "mainnet-idx.4160.nodely.dev",
-      algoExplorerDomain: "algoexplorer.io",
       key: "main"
     },
     {
       name: "TestNet",
       domain: "testnet-idx.4160.nodely.dev",
-      algoExplorerDomain: "testnet.algoexplorer.io",
       key: "test"
     },
     {
       name: "BetaNet",
       domain: "betanet-idx.4160.nodely.dev",
-      algoExplorerDomain: "betanet.algoexplorer.io",
       key: "beta"
     },
   ];
