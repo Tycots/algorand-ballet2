@@ -125,7 +125,7 @@ npm install
 npm run serve
 ```
 
-Open the local URL printed by Vue CLI (usually `http://localhost:8080`). To create the static browser build for GitHub Pages, run `npm run build`; the production files are written to `docs/`.
+Open the local URL printed by Vue CLI (usually `http://localhost:8080`). To build the static browser app for GitHub Pages, run `npm run build`. It writes the production build to `dist/` and copies the published files into the repository root, matching the `main` branch / root Pages setting.
 
 Algorand network data is fetched from Nodely's free public Indexer endpoints; no API key is needed. See [Nodely's endpoint documentation](https://nodely.io/docs/free/start) for current endpoints and usage limits.
 
