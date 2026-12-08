@@ -1,7 +1,7 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "ec8e5aa171e072581d77",
-    "url": "/algorand-ballet2/css/app.63dca8f9.css"
+    "revision": "4b56f8c08ca0cb32bc08",
+    "url": "/algorand-ballet2/css/app.3b1dd62e.css"
   },
   {
     "revision": "1afb923be84f1e837d9a",
@@ -116,7 +116,7 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/algorand-ballet2/img/ballet-ui.png"
   },
   {
-    "revision": "8649a7e3d5d8d91046f114e5110fea23",
+    "revision": "cd7df425ebc853c15dd2dad5cf0ce97d",
     "url": "/algorand-ballet2/index.html"
   },
   {
@@ -124,8 +124,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/algorand-ballet2/js/about.a50d93e6.js"
   },
   {
-    "revision": "ec8e5aa171e072581d77",
-    "url": "/algorand-ballet2/js/app.cede139b.js"
+    "revision": "4b56f8c08ca0cb32bc08",
+    "url": "/algorand-ballet2/js/app.53fa871a.js"
   },
   {
     "revision": "1afb923be84f1e837d9a",
