@@ -2,19 +2,19 @@ export class EndpointDomains {
   public static apiNetworks = [
     {
       name: "MainNet",
-      domain: "mainnet-algorand.api.purestake.io",
+      domain: "mainnet-idx.4160.nodely.dev",
       algoExplorerDomain: "algoexplorer.io",
       key: "main"
     },
     {
       name: "TestNet",
-      domain: "testnet-algorand.api.purestake.io",
+      domain: "testnet-idx.4160.nodely.dev",
       algoExplorerDomain: "testnet.algoexplorer.io",
       key: "test"
     },
     {
       name: "BetaNet",
-      domain: "betanet-algorand.api.purestake.io",
+      domain: "betanet-idx.4160.nodely.dev",
       algoExplorerDomain: "betanet.algoexplorer.io",
       key: "beta"
     },

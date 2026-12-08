@@ -6,6 +6,9 @@
       v-if="searching"
       class="searchingProgressIndicator"
     ></v-progress-linear>
+    <v-alert v-if="searchError" type="error" dense outlined role="alert">
+      {{ searchError }}
+    </v-alert>
     <Landingpage @popupDialog="popupDialog($event)" v-if="elements.length == 0 && searching != true"></Landingpage>
     <SearchForm :parentAccountID="accountID"
                 @searchReady="startSearch($event)"
@@ -368,14 +371,11 @@
               <v-col cols="6">
                 <h1 class="heading">Many thanks go out to</h1>
 
-                <h2>PureStake</h2>
+                <h2>Nodely</h2>
                 <p>
-                  PureStake have enabled me to iterate incredibly fast by <a
-                  href="https://www.purestake.com/technology/algorand-api/">providing their API to the Algorand
-                  blockchain</a>.
-                  It's been a bliss to work with it and I couldn't have done it without them. And I would immediately
-                  use their API again for any new project and recommend you try it out as well.
-                  (Please note that I am not affiliated with PureStake.)
+                  Thank you to <a href="https://nodely.io/docs/free/start" target="_blank">Nodely</a> for providing free
+                  public Algorand Indexer endpoints. Ballet uses these endpoints to load wallet and asset transaction
+                  data without an API key.
                 </p>
 
                 <h2>Algorand Foundation</h2>
@@ -468,7 +468,6 @@
 import { CytoscapeConfig } from "@/models/CytoscapeConfig";
 import { EndpointDomains } from "@/models/EndpointDomains";
 import { QualitativeResearchApproach } from "@/models/QualitativeResearchApproach";
-import APIKeyForm from "@/components/APIKeyForm";
 import SearchForm from "@/components/SearchForm";
 import Landingpage from "@/components/Landingpage"
 import { CacheManager } from "@/models/CacheManager";
@@ -478,7 +477,6 @@ export default {
   name: "MainResearchView",
   data: () => ({
     accountID: "",
-    apiKey: EndpointDomains.key,
     selectedNetwork: EndpointDomains.defaultNetwork,
     focuses: QualitativeResearchApproach.researchApproaches,
     selectedFocus: QualitativeResearchApproach.defaultResearchApproach,
@@ -502,6 +500,7 @@ export default {
     previousTapStamp: 0,
     mini: true,
     searching: false,
+    searchError: "",
     miniHelp: true,
     shareButtonLabel: "Share URL",
     graphHeight: 750,
@@ -515,9 +514,18 @@ export default {
     },
     async search() {
       this.searching = true;
+      this.searchError = "";
       this.shareButtonLabel = "Share URL";
-      await this.setElementsFromCache();
-      this.searching = false;
+      try {
+        await this.setElementsFromCache();
+      } catch (error) {
+        this.searchError = error instanceof Error
+          ? error.message
+          : "Unable to load transactions from the selected Algorand Indexer.";
+        console.error("Algorand transaction search failed:", error);
+      } finally {
+        this.searching = false;
+      }
     },
     preConfig(cytoscape) {
       cytoscape.use(cola);
@@ -669,9 +677,6 @@ export default {
         this.cy.$(".asset, .asset-transfer-transaction, .asset-relationship").style("display", "element");
       }
     },
-    setMyAPIKey(key) {
-      this.apiKey = key;
-    },
     setupFromURLParams() {
       const focusParam = this.$route.query.focus;
       if (!!focusParam) {
@@ -757,7 +762,6 @@ export default {
   },
   components: {
     SearchForm,
-    APIKeyForm,
     Landingpage
   }
 };

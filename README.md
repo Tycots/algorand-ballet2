@@ -116,6 +116,21 @@ Full demo video coming soon!
 - Drag Algorand Ballet to your Application folder
 - Double-click the application to start
 
+## Run in a browser
+
+Install dependencies and start the browser development server:
+
+```sh
+npm install
+npm run serve
+```
+
+Open the local URL printed by Vue CLI (usually `http://localhost:8080`). To create the static browser build for GitHub Pages, run `npm run build`; the production files are written to `docs/`.
+
+Algorand network data is fetched from Nodely's free public Indexer endpoints; no API key is needed. See [Nodely's endpoint documentation](https://nodely.io/docs/free/start) for current endpoints and usage limits.
+
+Vue CLI 4's bundled webpack needs the OpenSSL legacy provider on Node 17 and newer. In that case, start or build with `NODE_OPTIONS=--openssl-legacy-provider` before the npm command.
+
 ## Running on other OSes
 As of now, my releases will be Mac-only unless there's a strong call for a Windows or Linux version. 
 
